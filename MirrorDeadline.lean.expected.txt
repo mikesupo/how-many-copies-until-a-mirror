@@ -1,0 +1,4 @@
+'Waiting.sharpFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waiting.mirrorDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waiting.allBaseDeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Waiting.shiftedSharp' depends on axioms: [propext, Classical.choice, Quot.sound]

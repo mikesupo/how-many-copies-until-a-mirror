@@ -1,0 +1,731 @@
+How Many Copies Until a Mirror?
+Michael S. Moniz  |  Preprint v1.0  |  18 December 2026  |  Not peer reviewed
+https://doi.org/10.5281/zenodo.25392973
+© 2026 Michael S. Moniz  |  CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+PAGE 1 OF 12
+
+How Many Copies Until a Mirror?
+
+Sharp waiting times for interlacing and free orders
+
+Michael S. Moniz   ·   Solo Artificial Intelligence Laboratory
+
+Suppose a multiset has ten entries. If adding copies of a fixed length above
+the minimum ever allows an interlacing, nine additions suffice. There are
+lists for which eight additions still fail. When the minimum occurs at least
+twice, we give the exact maximum wait for each choice of the two
+multiplicities and the number of remaining entries.
+
+The bound holds for positive real lengths and also for mirrors. A
+replacement construction sets a cutoff. At the cutoff or one step below,
+every choice of costs at least doubles a positive wait. Two steps below, a
+suitable choice can erase it. We give an exact formula for two distinct
+costs and use two computationally checked examples to separate three kinds
+of order.
+
+Three ways to order a list
+
+Let B be a nonempty multiset of n positive reals. Its minimum d occurs m
+times. Fix z > d and let L(t) be B with t additional copies of z, for
+integers t ≥ 0. Write r₀ for the original number of copies of z and p = n −
+m − r₀. Call the p entries different from d and z the X entries. All counts
+include repetitions.
+
+Starting at state zero, reading a wall of length a replaces the state r by a
+− r. The operation is an involution. Reading a word backwards from its final
+state therefore retraces every state.
+
+F   Free order
+Arrange two copies of L(t) with positive internal states and final state
+zero.
+
+I   Interlacing
+Also require one copy of L(t) in each parity class.
+
+M   Mirror
+Arrange one copy of L(t) to stay positive through the last step.
+
+Following a one-copy order by its reverse produces a doubled palindrome,
+with reflected positions in opposite parity classes. Conversely its first
+half recovers the one-copy test. Write f, i and q for the first successes of
+F, I and M, using ∞ for absence forever. Then f ≤ i ≤ q.
+
+Theorem 1   /   Sharp waiting time
+If m ≥ 2, each finite i or q is at most max(0, p + 1 − r₀). This bound is
+attained simultaneously by f, i and q for every m ≥ 2 and all p, r₀ ≥ 0. If
+q = ∞, every finite i is at most max(0, p − r₀). For m = 1 all three first
+times are zero.
+
+In particular n − 1 is best possible for every n ≥ 2. Whether f always obeys
+the finer bound when i = ∞ remains open here.
+
+
+PAGE 2 OF 12
+
+The mirror bound and its sharpness
+
+The interval S = (0, d) is the place to stop looking for a mirror. From any
+state in S, all remaining entries can be played in nondecreasing order.
+
+Indeed, if 0 < r < a, then 0 < a − r < a. With a unique minimum, sorting
+works from zero as well. After the first entry the state equals d, strictly
+below the next entry if there is one. Since z > d, the minimum stays unique.
+For the remainder assume m ≥ 2.
+
+Persistence and a finite test
+
+Every successful doubled word has at least two interior d entries. The
+states immediately before and after each are in S. Inserting z,z there
+preserves positivity and returns to the same state. It adds one entry of
+each parity. A mirror persists by retaining its prefix just before the first
+d that is not the initial entry, then sorting the enlarged remainder from S.
+
+If F or I first succeeds at t > 0, a witnessing word has no adjacent z
+entries. Such a pair at an end would force an internal zero. An internal
+pair could be deleted to give success at t − 1. Thus the 2(r₀ + t) copies
+occupy distinct slots between and outside the 2(n − r₀) other entries. It
+follows that t ≤ n − 2r₀. Testing from zero through max(0, n − 2r₀) decides
+eventual success.
+
+A short prefix suffices for a mirror
+
+In a successful one-copy word cut just before the first noninitial d. Its
+incoming state lies in S. Repeatedly delete adjacent z,z from the prefix,
+preserving its output. The prefix cannot disappear. If it contains d, that
+entry comes first. At most p X entries can separate the remaining z entries,
+so at most p + 1 copies of z are needed. Supply any missing ones and sort
+the rest. This proves the asserted bound on q, and on i whenever q is
+finite.
+
+Equality at every multiplicity
+
+Put ℓ = p + 1, Z = 2ℓ + 1 and Y = Z + 2. Use m copies of 2, p of Y and r₀ of
+Z. Add Z. Given ℓ total copies of Z, play 2, then ℓ − 1 pairs Z,Y, then Z.
+Each pair adds two and starts below Z. The last Z takes 2ℓ to 1. Play the
+remaining twos, then any surplus copies of Z.
+
+Conversely, an interior 2 in a free word has state 1 on both sides by
+integrality. Read from each side out to its endpoint at zero. The deviation
+v = r − 1 starts at zero and a wall x sends it to (x − 2) − v. After w
+copies of Z we have v = bZ + 2e for integers b,e with |e| ≤ w, since the
+available shifts are 0, Z and Z − 2. At the end v = −1, so b is odd. Hence
+
+2w ≥ |−1 − bZ| ≥ Z − 1 = 2ℓ.
+
+Each side needs ℓ copies. Thus even f is at least max(0, ℓ − r₀), proving
+equality.
+
+
+PAGE 3 OF 12
+
+The interlacing bound without a mirror
+
+Assume q = ∞. A segment between two visits to S can sometimes be moved to a
+different position without changing the states outside it. This is where the
+one-copy test controls an interlacing.
+
+Lemma 2   /   A movable block
+Assume q = ∞. Let P contain only X entries and z, using no X value more
+often than in B. If it runs from one state in S to another with positive
+intermediate states, it works from every s in S. It acts by s → s for even
+length and s → d − s for odd length.
+
+Split at every intermediate visit to S. A piece with actual input a in S has
+internal states at least d. Moving the input to any s in [0,d] shifts each
+of these states by ±(s − a), strictly less than d in magnitude. They stay
+positive. An even piece has output s + c with −d < c < d. If c > 0 start at
+0. If c < 0 start at d. Either produces a state in S. The latter start costs
+one initial d. Sorting all unused entries would give a mirror with
+sufficiently many z entries. Thus c = 0.
+
+An odd piece has output c − s with 0 < c < 2d. If c < d start at 0, and if c
+> d start at d, with the same contradiction. Hence c = d. Compose the pieces
+to obtain the lemma.
+
+Proof of Theorem 1, remaining case
+
+Take a first interlacing at t > 0 and put N = r₀ + t. Split at all interior
+d entries and set aside any endpoint minima. Each outside block must use
+some X value more often than in B. Otherwise reading from that end,
+including the endpoint d if present, gives a one-copy prefix reaching S.
+There is no z,z pair. Without an X,X adjacency all X entries of that block
+would occupy a single parity class, which has only one B. Thus each outside
+block has an X,X adjacency and at most as many z entries as X entries.
+
+If this last inequality holds inside too, 2N ≤ 2p. Otherwise an inside block
+P has one extra z and alternates strictly, starting and ending in z. Its X
+entries have a single parity, so Lemma 2 applies. The block acts like a d on
+S. Let R be the parity of its first and last z.
+
+No interior d of parity R can border a z. If one did, exchange it with P.
+The two flanking minima of P have the opposite parity, so the chosen d lies
+outside them. Both inputs lie in S and the outputs agree with the original
+ones. Intervening positions move by an even amount. The rows are unchanged,
+yet a new z,z pair can be deleted. This contradicts first success.
+
+There are 2p + 2m + 1 slots around the entries other than z. At least m − 1
+interior minima have parity R. Their two side slots are empty and distinct
+since positions of parity R cannot be adjacent. The two outside X,X
+adjacencies give two more empty slots. Consequently
+
+2N ≤ 2p + 2m + 1 − 2(m − 1) − 2 = 2p + 1.
+
+Integrality gives N ≤ p. This completes the proof.
+
+
+PAGE 4 OF 12
+
+Multiplying a wait and imposing a cutoff
+
+Suppose a list first admits a free order on addition one and an interlacing
+on addition two. We can double both waits, or double the first while making
+the second impossible. A single change of inventory controls all three
+orders.
+
+Theorem 3   /   Uniform replacement
+Fix integers K ≥ 2 and T ≥ 0. Choose H > z + 2 max(B). Put Z = z + (K − 1)H
+and Y = z + KH. Adjoin T(K − 1) copies of Y to B and use Z as the new
+addition. Each old first time v ≤ T becomes Kv. Every v > T, including ∞,
+becomes ∞.
+
+A unique minimum makes all thresholds zero on both sides. Assume m ≥ 2.
+Original copies of z are permitted. Both new lengths exceed every old
+length.
+
+Expanding an order
+
+At the first old success v ≤ T, mark the v added copies of z in one copy, or
+2v in a doubled word, marking v in each row for I. Replace each marked entry
+by K − 1 pairs Z,Y followed by Z. Each pair adds H. From input 0 ≤ r ≤ z,
+after j pairs the next Z gives z − r + (K − 1 − j)H. All internal states are
+positive and the final output is z − r, even at a terminal step with r = z.
+
+The block has odd length. Its K copies of Z have the old parity. Its K − 1
+copies of Y have the other parity. Insert surplus Y,Y pairs before an
+interior minimum of a doubled word. In one copy append the surplus Y
+entries, since the last state is at most max(max(B),z) < Y.
+
+Compressing an order
+
+Suppose the new condition holds at t. Take the full doubled word. For M take
+only the prefix just before the first noninitial d, so its output is in S.
+Every maximal run of Y and Z now has input r and output s in [0,max(B)]. Old
+walls bound neighboring states, a doubled endpoint has state zero, and the
+cut bounds the final run in the mirror case.
+
+Give the last entry of a run sign +1, alternating backwards. Let U,V count
+Z,Y with these signs and let e be 1 for odd length and 0 otherwise. Then U +
+V = e and
+
+s = (−1)ᵉ r + e z + H ((K − 1)U + KV).
+
+The integer coefficient of H vanishes. For even length |s − r| < H. For odd
+length a negative coefficient gives s < 0 and a positive one gives s >
+max(B). Thus U = Ke and V = −(K − 1)e.
+
+Delete even runs and replace odd ones by z. This preserves positivity at
+surviving states. In a doubled word there are 2a odd runs for some a. Every
+old entry retains parity. In I each row has length n + a and contains the
+old B, so each gains exactly a further entries of value z. In a mirror
+prefix let a count the odd runs and finish the old inventory by sorting from
+S. In all cases Ka ≤ t and (K − 1)a ≤ (K − 1)T by consumption. Thus v ≤ a ≤
+T and Kv ≤ t, proving the theorem.
+
+
+PAGE 5 OF 12
+
+Arbitrarily long waits without a mirror
+
+The following family gives a direct proof over the reals. Its impossibility
+argument uses only residues and the parity of six coefficients. No finite
+search enters the construction.
+
+Theorem 4   /   Simultaneous arrival
+For every integer k ≥ 3, a base of size k + 5 has (f, i, q) = (k, k, ∞). For
+example, the base (2,2,16,16,23,23,30,37) with addition 7 first permits an
+interlacing on the third addition.
+
+Fix 0 < u < d and a positive integer h. Let z = kd + u, g = z + d, H = hz,
+and (a,b,c,e) = (g + H, g + 2H, g + 3H, g + 4H). Start with d,d, then k − 3
+copies of g and a,a,b,b,c,e.
+
+A witness
+
+Write T for d followed by k − 3 pairs z,g. It ends at (k − 2)d. Append the
+following tails to T to make words P and Q. The second line of each pair
+gives the states of its tail, with R = 2d + u, S₁ = d + u, A = (k − 1)d and
+D = kd.
+
+P      z, a, b, a, z, b, e, b, z
+
+R,  A + H,  R + H,  A,  S₁,  D + 2H,  S₁ + 2H,  D,  u
+
+Q      z, c, e, a, z, b, c, a, z
+
+R,  A + 3H,  R + H,  A,  S₁,  D + 2H,  S₁ + H,  D,  u
+
+Play P, then d,d, then Q in reverse. The middle pair takes u to d − u and
+back. Both halves have even length, so reversing Q switches parity. Among
+the six special entries the odd and even groups of P are (a,a,b,b) and
+(b,e). For Q they are (c,a,b,a) and (e,c). Combining opposite groups gives
+the right counts. The other positions match between P and Q, and each row
+gets one central d.
+
+The required crossings
+
+Read from zero to S, using at most one d initially. Modulo z each of
+g,a,b,c,e is d. Group consecutive entries of these five types into runs.
+Even runs fix the residue. Odd runs send r to d − r. A z sends r to −r.
+Write A(j) = jd and C(j) = z − jd for 1 ≤ j ≤ k. From 0 the only move
+changing residue leads to d. From A(j) a z leads to C(j), then an odd run
+leads to A(j+1) for j < k. The two moves are involutions. These neighbors
+exhaust the possibilities before C(k) = u. The listed residues are distinct
+since k < z/d < k + 1. Only u is in S. Without an initial d, one more odd
+run is needed to reach A(1). A single g after a leading z suffices when g is
+available. The count below leaves no entry for that run.
+
+Thus at run boundaries one must cross k z steps and k − 1 forward odd runs.
+Reading inward to the first interior d from each end gives disjoint
+prefixes, so 2t ≥ 2k for F. For M cut before the first noninitial d. Each of
+the k − 1 forward odd runs is flanked by z entries, so the actual endpoint
+states are C(j) and A(j+1). Their sum is g. At most k − 3 runs can be
+singletons. The k + 3 available entries therefore force two triples and k −
+3 single g entries. Each triple has alternating sum g, so its coefficients
+of H satisfy j₁ − j₂ + j₃ = 0 and have even total. Yet the six coefficients
+sum to 1 + 1 + 2 + 2 + 3 + 4 = 13. This excludes M.
+
+
+PAGE 6 OF 12
+
+Different replacement lengths
+
+The uniform construction preserves a useful difference. Write p′ and r₀′ for
+the new counts in Theorem 3. Then p′ = p + r₀ + T(K − 1), r₀′ = 0. For v ≤ T
+and v′ = Kv we have
+
+(p′ + 1 − v′) − (p + 1 − r₀ − v) = 2r₀ + (K − 1)(T − v).
+
+This difference is nonnegative, with equality exactly when r₀ = 0 and T = v.
+The same identity holds with both 1s removed. For i, comparing the two
+no-mirror bounds requires that the original q already be infinite. A finite
+q > i can instead be cut off at i. This change of class will be useful.
+
+Theorem 5   /   Replacement at the cutoff
+Assume m ≥ 2. Original copies of z are allowed. Choose T ≥ 1 integers K(1),
+…, K(T), each at least two. There is a single construction for which every
+old first time equal to T becomes the sum of these integers, and every first
+time greater than T becomes infinite.
+
+Let D be a positive common multiple of all K(j) − 1. Choose H > z + 2
+max(B). The new addition is Z = z + DH. For each j place K(j) − 1 copies of
+Y(j) in the new base alongside B, where
+
+Y(j) = z + [D + D / (K(j) − 1)] H.
+
+If the old first time is T, expand the T marked entries with one block of
+each type. In a doubled free word use two of each type. In I assign one of
+each type to each parity. Type j uses K(j) − 1 pairs Z,Y(j) followed by Z.
+Its Y(j) entries fall in the opposite parity class. Each pair adds DH /
+(K(j) − 1), so the output and positivity calculation of Theorem 3 applies.
+The count of added entries is the claimed sum.
+
+Why a shorter wait cannot occur
+
+Use the same maximal runs and the same mirror cut as in Theorem 3. If
+lengths coincide, label the copies to distinguish their types. Let V(j) be
+the signed count of Y(j) in one run. Its parity indicator is e. The
+coefficient of H in the endpoint equation is the following integer, summing
+over all j.
+
+D e + ∑ [D / (K(j) − 1)] V(j).
+
+It vanishes by the same endpoint bounds. An odd run therefore has ∑
+V(j)/(K(j) − 1) = −1. Assign weight 1/(K(j) − 1) to each Y(j). An odd run
+spends at least one unit. There are T units per copy. Compression gives old
+success at some a ≤ T, excluding old first times above T.
+
+If the old first time equals T, then a = T. All weight is used by odd runs.
+Every Y occurrence has negative sign there, since the unsigned weight equals
+the negative of the signed weight. The signed counts sum to one, so each odd
+run uses at least one more Z than its total number of Y entries. Summing
+gives at least T + ∑ (K(j) − 1) copies of Z per copy, as claimed.
+
+Below T even the smallest parameter can overestimate the wait. For B = (2,2)
+and z = 3 the old times are (1,1,1). With parameters (2,2,4), D = 3 and H =
+8, the new addition is 27. The new base already has a mirror. The word
+(2,35,51,35,51,35,2) gives states (2,33,18,17,34,1,1). All three waits drop
+to zero.
+
+
+PAGE 7 OF 12
+
+When a positive wait can vanish
+
+Fix one of F, I or M in Theorem 5. Write v and v′ for its old and new first
+times. Let L be the largest parameter. Write P(v) for the sum of the v
+smallest parameters, counting repetitions, with P(0) = 0.
+
+Proposition 6   /   The boundary below the cutoff
+For 0 ≤ v ≤ T we have max(0, P(T) − (T − v)L) ≤ v′ ≤ P(v). At v = T or T − 1
+the bounds agree and v′ ≥ 2v. For every positive finite v and every T ≥ v +
+2, a choice of parameters depending only on v and T gives v′ = 0.
+
+Counting the copies of Z
+
+For the upper bound, expand the v marked additions using the v cheapest
+types as on page 6. In F use two blocks of each selected type, in I one per
+parity and in M one per type. Place unused Y entries as identical pairs
+before an interior d in doubled orders. In M append them in sorted order.
+They all exceed the last state.
+
+For any new success at t, compress as in Theorem 5. Put c = 2 for F and I,
+and c = 1 for M. There are ca odd runs, with v ≤ a ≤ T. Over these odd runs
+alone write U for the signed count of Z and V(j) for that of Y(j). Put b(j)
+= K(j) − 1. Then
+
+∑ V(j)/b(j) = −ca,        U + ∑ V(j) = ca.
+
+Since V(j) ≥ −cb(j) by inventory, the numbers s(j) = c + V(j)/b(j) are
+nonnegative and sum to c(T − a). Hence
+
+ct ≥ U = ca + c ∑ b(j) − ∑ b(j)s(j) ≥ c[P(T) − L(T − a)] ≥ c[P(T) − L(T − v)].
+
+Divide by c. At v = T the cost is P(T). At v = T − 1 it is P(T) − L. Both
+sums contain v terms of at least two.
+
+Replacing every marked z without using Z
+
+Take v + 1 parameters equal to v + 1, one equal to (v + 1)² and the
+remaining T − v − 2 equal to two. Choose D = v(v + 2). Per copy the first
+group supplies v(v + 1) entries C = z + (D + v + 2)H. The square supplies
+v(v + 2) entries A = z + (D + 1)H.
+
+Replace each marked z by v + 1 pairs A,C followed by A. Each pair adds (v +
+1)H. From input 0 ≤ r ≤ z the next A after j pairs gives
+
+z − r + (v + 1)(v + 1 − j)H.
+
+It is positive through j = v. The last A gives z − r. Each block has odd
+length and uses v + 2 entries A and v + 1 entries C. In I the A entries take
+the marked parity and C the other. Thus v blocks per copy exhaust both
+groups, and extra types are placed as above. No Z is needed. The example on
+page 6 takes v = 1 and T = 3.
+
+With ℓ = v and r₀ = 0 the family on page 2 has first times (v,v,v). The same
+choice of parameters therefore gives (0,0,0) for every positive integer v.
+
+
+PAGE 8 OF 12
+
+An exact formula for two costs
+
+The cost of a replacement type is its parameter K(j), the number of Z
+entries in its ordinary block. When there are just two distinct costs, the
+old first time and the cost list determine the new first time for each of F,
+I and M.
+
+Theorem 7   /   Two costs
+In Theorem 5 take costs k₁ < k₂ occurring r₁ and r₂ times, both positive.
+Put T = r₁ + r₂. For any one of the three conditions, v = 0 gives v′ = 0,
+and v > T gives v′ = ∞. For r₁ ≤ v ≤ T we have v′ = r₁k₁ + (v − r₁)k₂. The
+following formula covers 0 < v < r₁.
+
+g = gcd(k₁ − 1, k₂ − 1),      α = (k₁ − 1)/g,      β = (k₂ − 1)/g,      h = β − α.
+
+Let φ(j) = |k₁ − hj| for integral j. Let η be the nearest integer to k₁/h,
+rounding ties down. Define the budget N = g min(r₂, r₁ − v). Divide J =
+min(N, vη) by v, writing J = vw + ρ with 0 ≤ ρ < v. Then
+
+v′ = (v − ρ)φ(w) + ρφ(w + 1).
+
+The number of new additions required
+
+Theorem 5 covers v > T. Proposition 6 gives zero at v = 0. For r₁ ≤ v ≤ T
+its bounds coincide since P(T) − (T − v)k₂ = P(v). Assume 0 < v < r₁. Let Y₁
+and Y₂ be the lengths for the two costs. Set c = 1 for M and c = 2 for F or
+I. As on page 7, a new success at t has at least cv odd runs. Select any cv
+of them for counting. In one such run let X₁, X₂ and U count Y₁, Y₂ and Z
+with alternating signs ending in +1. Then
+
+X₁/(gα) + X₂/(gβ) = −1,            U + X₁ + X₂ = 1.
+
+Since α and β are coprime, β divides X₂. For some signed integer j we
+therefore have X₂ = βj, X₁ = −α(g + j) and U = k₁ − hj. Actual counts
+dominate absolute signed counts. Over the selected runs this gives
+
+∑ |j| ≤ cgr₂,          ∑ |g + j| ≤ cgr₁,          ct ≥ ∑ φ(j).
+
+Thus ∑ j ≤ cN. If J = vη, each term costs at least φ(η), proving the lower
+bound. Otherwise w < η. The successive differences of φ are nondecreasing,
+and δ = φ(w + 1) − φ(w) ≤ 0. For every integer j, including negative ones,
+φ(j) ≥ φ(w) + δ(j − w).
+
+Summing and using ∑ j ≤ cJ gives ct ≥ c[vφ(w) + ρδ]. This proves the lower
+bound without requiring any restriction on individual rows.
+
+The list of indices
+
+Choose v − ρ copies of w and ρ copies of w + 1. These nonnegative indices
+sum to J. They use α(gv + J) ≤ αgr₁ entries Y₁ and βJ ≤ βgr₂ entries Y₂ per
+copy in the blocks constructed next.
+
+
+PAGE 9 OF 12
+
+Building blocks that attain the formula
+
+For each chosen index j we need an odd block using α(g + j) entries Y₁, βj
+entries Y₂ and |u| copies of Z, where u = k₁ − hj. Its action must be z − x
+from every input x in [0,z], with all internal states positive.
+
+Write D = λgαβ for a positive integer λ, since gαβ is the least common
+multiple. Set Δ = λH and θ = gαβ + α. Then Z = z + gαβΔ, Y₁ = Z + βΔ and Y₂
+= z + θΔ. After each pair write the state as x + yΔ. The height y starts at
+zero.
+
+Three block forms
+
+For j = 0 use the ordinary k₁ block from page 6. For j ≥ 1 with u ≥ 0, take
+u pairs Z,Y₁, then βj − 1 pairs Y₂,Y₁, then Y₂. Heights rise by β and h
+respectively. The total rise is βu + h(βj − 1) = θ. Before each Z, y ≤ θ − β
+< gαβ. Before each paired Y₂, y < θ. Hence all internal states are positive,
+and the last Y₂ gives z − x. The count of Y₁ is u + βj − 1 = α(g + j).
+
+For u < 0 take α(g + j) pairs Y₂,Y₁ of rise h and −u pairs Y₂,Z of fall α.
+Finish with Y₂. There are α(g + j) − u + 1 = βj entries Y₂. The net rise is
+θ.
+
+Take a fall whenever one remains and y > α. Otherwise take a rise. While
+falls remain, any rise starts at y ≤ α and ends at most at β < θ. It is
+available because falls alone cannot reach θ from below. A fall leaves
+positive height. After the last fall the remaining rises end at θ. Thus each
+paired Y₂ starts below θ, all pair outputs are positive and the last Y₂
+gives z − x.
+
+Use the list once for M, twice for F, and once per parity for I. Identical
+blocks starting in opposite parities give each row one entire block
+inventory. Place surplus entries as on page 7. This attains the formula and
+proves Theorem 7.
+
+For c = 1 the lower bound used only ∑ j ≤ N once the v indices were chosen.
+Thus the same value is the minimum of ∑ φ(j) over all lists of v signed
+integers with sum at most N.
+
+Corollary 8   /   The two endpoints
+For 0 < v < r₁ the upper bound P(v) = vk₁ of Proposition 6 is reached
+exactly when h ≥ 2k₁. The wait vanishes exactly when h divides k₁ and
+v(k₁/h) ≤ N.
+
+If h ≥ 2k₁ then η = 0 and every chosen index is zero. Otherwise η ≥ 1. Since
+r₂ and r₁ − v are positive, N ≥ g ≥ 1, so J ≥ 1. At least one chosen index
+is positive. The price drops since φ(1) < φ(0) and φ is nonincreasing
+through η. A zero price requires every index to equal k₁/h. The budget
+condition then permits that constant list.
+
+For v = 1 the costs (2,2,L) give min(2, |L − 4|) for every integer L ≥ 2. At
+L = 2 use Theorem 3. For larger L we have N = 1, so the only choices needed
+are j = 0 and 1. The first gives two and the second gives |L − 4|. Theorem 7
+leaves the general case of three or more distinct costs open here.
+
+
+PAGE 10 OF 12
+
+Two examples and a one-unit gap
+
+The following two finite decisions are computer-assisted. Each example has
+only six starting entries. They use the same replacement theorem, but after
+replacement the first excludes mirrors and the second excludes even
+interlacings.
+
+A mirror that would arrive one step later
+
+Take B = (3,3,17,27,34,41) and z = 20. The first times are (3,3,4). The
+following word witnesses I at three additions.
+
+27, 41, 20, 17, 20, 27, 20, 3, 3, 3, 3, 34, 41, 20, 17, 20, 34, 20
+
+At t = 2 even F fails. At t = 3 the mirror test still fails. With a fourth
+20 the word (20,27,20,17,20,34,20,3,3,41) witnesses M. Together with
+persistence these checks determine all three times.
+
+For any k ≥ 6 choose three integers at least two with sum k. Use Theorem 5
+with T = 3. The first times become (k,k,∞). The new base has 6 + (k − 3) = k
++ 3 entries, two minima and no original copy of the new addition. Thus its X
+count is k + 1.
+
+Corollary 9   /   Two possible maxima
+For p ≥ 6 let W(p) be the largest finite i with m ≥ 2, r₀ = 0, exactly p X
+entries and q = ∞. For every p ≥ 7 we have p − 1 ≤ W(p) ≤ p.
+
+The family in Theorem 4 gives a nonempty class at every p ≥ 6. The upper
+bound follows from Theorem 1. For the lower bound above take k = p − 1. The
+possible waits are integers, so the maximum exists. At p = 6 the bounds here
+are 3 ≤ W(6) ≤ 6.
+
+An eventual alternative
+
+More generally, take m ≥ 2, r₀ = 0, p₀ entries of type X and 1 ≤ i₀ < q,
+where i₀ is the first interlacing time. For any p ≥ max(6, p₀ + i₀), choose
+i₀ integers at least two with sum p − p₀ + i₀. With T = i₀, Theorem 5 gives
+a base with p X entries, no mirror and W(p) ≥ p − (p₀ − i₀).
+
+If W(p₀) = p₀ even once, this gives W(p) = p for every p ≥ 2p₀. Thus either
+W(p) = p − 1 for every p ≥ 7, or W(p) = p for all sufficiently large p.
+Which alternative holds remains open here.
+
+A free order with no interlacing
+
+Take B = (2,2,9,13,18,25) and z = 11. At t = 1 there is no free order. At t
+= 2 the following word works, but I fails.
+
+11, 18, 11, 9, 11, 9, 11, 25, 18, 2, 2, 2, 2, 13, 25, 13
+
+Apply Theorem 5 with T = 2 and two integers at least two summing to k. For
+every k ≥ 4 this gives (k,∞,∞) with k + 4 starting entries. Here p = k + 2.
+The first free order is three steps below p + 1, so this family is
+consistent with the conjecture on the next page.
+
+
+PAGE 11 OF 12
+
+The open free-order question
+
+Must every finite f satisfy f ≤ max(0, p + 1 − r₀)? Theorem 1 settles the
+case of finite i. Suppose the inequality fails. Then i = q = ∞. Write s for
+the number of distinct X values and N = r₀ + f.
+
+Proposition 10   /   Necessary conditions
+A counterexample requires p ≥ 5 and s ≥ 4. It must satisfy N ≤ p +
+min(⌊s/2⌋, ⌊(p+1)/3⌋).
+
+At first success allow any rearrangement after removal of pairs of minima,
+keeping a legal free doubled word with all X and z entries and at least one
+interior d. Minimize the number b of interior minima. Removed pairs can be
+restored before a surviving interior d. Thus the reduced word still has no
+z,z adjacency, since restoration would preserve it and allow deletion.
+
+Ignore endpoint minima and cut at the b interior minima. Each of the b + 1
+blocks has at most one more z than X. Hence 2N ≤ 2p + b + 1. Since N ≥ p +
+2, we have b ≥ 3. Every outside block overuses some X value, as in Theorem
+1. If an inside block P fits one copy, Lemma 2 implies that d,P,d and P act
+identically on S. Removing both minima then leaves a smaller admissible
+word. Thus every block overuses some X value. No two can overuse the same
+one, so b + 1 ≤ s.
+
+Blocks containing exactly two X entries
+
+We have z ≥ 2d and |x − z| ≥ d for every X value x. Otherwise d,z or the
+smaller then larger of x,z gives a mirror prefix into S. In a block
+containing exactly two X entries both must be the same x, used once in B.
+Read outside blocks from the nearer endpoint. The input is in [0,d] and the
+output is in S.
+
+Adjacent x,x act as the identity. A single surrounding z makes the output at
+least d. Zero or two surrounding z entries leave the identity, impossible
+outside. Inside, both x,x and any legal z,x,x,z work throughout S, since the
+latter requires x > z − d and hence x > z. Remove the flanking minima as
+above. Thus one z separates the two x entries. Just one additional exterior
+z gives a translation of magnitude 2|x − z|, impossible. Two forms remain.
+
+Low     x,z,x     A = 2x − z                  High     z,x,z,x,z     A = 3z − 2x
+
+Each acts by r → A − r, with 0 < A < 2d. If A = d an outside block cannot
+end in S. Inside, both flanking minima have equal incoming states. Delete
+them and reverse the intervening block to retrace its states, contradicting
+minimality.
+
+For two blocks with values x,y and constants A,B₁, mix them using x,z,y for
+two lows, z,x,z,y,z for two highs, or z,x,y with x high and y low. Each acts
+by r → C − r for C = (A + B₁)/2. If C ≠ d start at 0 for C < d or at d
+otherwise. Low values lie in (d,z) and high ones exceed z. In the two-high
+word the third and fourth states are (z + A)/2 − r and z − C + r, both
+positive. The other internal checks follow immediately. Reaching S
+contradicts q = ∞.
+
+Thus each pair has A + B₁ = 2d. Three would force all constants to equal d.
+At most two blocks use just two X entries, so 2p ≥ 3(b + 1) − 2. Combining
+this with the bounds on b proves the proposition.
+
+
+PAGE 12 OF 12
+
+Scope and verification
+
+Passing from real to integer lengths
+
+Every triple of first times, including infinite coordinates, that occurs for
+positive real lengths also occurs for positive integer lengths with the same
+multiplicities and equality pattern.
+
+Label the entries and z. For 0 ≤ t ≤ n consider every one-copy and doubled
+permutation with its parity rows. Each state is a homogeneous integer linear
+form in the lengths and z. Record all signs, including zeros, of these
+forms, the lengths and their pairwise differences. By page 2 this finite
+record determines all first times, including ∞.
+
+The forms that vanish define a subspace with a rational basis. The strict
+signs give a relatively open subset containing the original point.
+Approximate its coordinates in that basis by rationals, preserving the
+signs, and clear denominators. Common positive scaling preserves all
+decisions.
+
+Finite checks and formal scope
+
+Record the state and remaining counts. Use a doubled inventory for F, two
+rows drawn in alternation for I, and one inventory for M. Try every distinct
+available a and keep a − r positive, except that the final doubled step must
+give zero. Equal entries are interchangeable. Induction on the remaining
+length proves exhaustiveness.
+
+For page 10 the code checks both examples by recursion with stored results
+and by advancing all reachable states one step at a time. The finite
+exclusions are part of the proof. The companion files include code,
+witnesses and replay instructions.
+
+Lean 4.19.0 checks the integer mirror bound and sharp examples. It checks
+both endpoints of the signed minimum on page 9 for h > 0 and v > 0, with N >
+0 needed for the upper endpoint. All hold in Corollary 8. The reduction to
+this minimum, interlacing and replacement are proved on paper.
+
+ChatGPT (Astra) assisted with proofs, code and drafting. Claude reviewed the
+arguments and computations, including Theorem 7, supplied the page 6 example
+and identified the upper endpoint criterion.
+
+Related work
+
+The recurrence is the sound-permutation condition of [1, §5.1]. On a path,
+consecutive edge weights sum to the intervening degree. Rempe [2] asked
+about ordering a fixed unary multiset. Zixuan He [6, Theorem 1] proves
+strong NP-completeness for that problem. Weighted trees in [3, Theorem 3.1]
+allow branching. We require paths and vary one multiplicity.
+
+Page 10 uses the separation in [4] and a later search of the kind studied in
+[5]. Balancing a separable convex cost under one budget is classical [7].
+Theorem 7 derives that budget from signed counts and realizes the optimum by
+legal blocks.
+
+[1] A. Bar-Noy, T. Böhnlein, D. Peleg and D. Rawitz. Degree Realization by
+Bipartite Multigraphs. DMTCS 28(2), 2026, article 7.
+doi.org/10.46298/dmtcs.15158
+
+[2] L. Rempe. Complexity of finding a permutation involving alternating
+sums. MathOverflow, 2026. mathoverflow.net/questions/508213
+
+[3] F. Pakovich and A. K. Zvonkin. Minimum degree of the difference of two
+polynomials over Q, and weighted plane trees. Selecta Mathematica 20 (2014),
+1003–1065. doi.org/10.1007/s00029-014-0151-0
+
+[4] M. S. Moniz. The Minimum Separating Length Is Eight. Preprint.
+doi.org/10.5281/zenodo.25287820
+
+[5] M. S. Moniz. When the Mirror Breaks. Preprint.
+doi.org/10.5281/zenodo.25314572
+
+[6] Z. He. Strong NP-completeness of positive-prefix alternating ordering.
+Preprint v1.0 (2026). doi.org/10.5281/zenodo.25124372
+
+[7] A. Federgruen and H. Groenevelt. The greedy procedure for resource
+allocation problems: Necessary and sufficient conditions for optimality.
+Operations Research 34 (1986), 909–918. doi.org/10.1287/opre.34.6.909

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these verification files, please cite the preprint."
+type: software
+title: "How Many Copies Until a Mirror? — Verification files"
+authors:
+  - family-names: Moniz
+    given-names: "Michael S."
+    orcid: "https://orcid.org/0009-0002-7869-5183"
+version: "1.0"
+date-released: 2026-12-18
+url: "https://doi.org/10.5281/zenodo.25392973"
+license: Apache-2.0
+preferred-citation:
+  type: report
+  title: "How Many Copies Until a Mirror?"
+  authors:
+    - family-names: Moniz
+      given-names: "Michael S."
+      orcid: "https://orcid.org/0009-0002-7869-5183"
+  year: 2026
+  version: "1.0"
+  institution:
+    name: Zenodo
+  doi: "10.5281/zenodo.25392973"

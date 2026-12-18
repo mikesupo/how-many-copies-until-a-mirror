@@ -1,0 +1,13 @@
+How Many Copies Until a Mirror?  |  Version 1.0
+Copyright 2026 Michael S. Moniz
+https://doi.org/10.5281/zenodo.25392973
+
+The paper (PDF and Manuscript.txt) is licensed under CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+The software and accompanying verification materials are licensed under
+the Apache License, Version 2.0. See LICENSE.
+
+ChatGPT (Astra) assisted with proofs, drafting and code. Claude contributed
+a separate implementation, examples and the upper endpoint criterion.
+The manuscript describes the scope of AI assistance on page 12.

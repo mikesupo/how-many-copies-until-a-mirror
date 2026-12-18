@@ -1,0 +1,18 @@
+Seed (3, 3, 17, 27, 34, 41) 20 (3, 3, 4) PASS [27, 14, 6, 11, 9, 18, 2, 1, 2, 1, 2, 32, 9, 11, 6, 14, 20, 0]
+Seed (2, 2, 9, 13, 18, 25) 11 (2, None, None) PASS [11, 7, 4, 5, 6, 3, 8, 17, 1, 1, 1, 1, 1, 12, 13, 0]
+Below cutoff, mixed costs PASS
+Additional mirror witnesses PASS
+One below cutoff 37 lifts PASS
+Unequal first times (1, 2, 2) (2, 5, 5) PASS
+Unequal first times (1, 1, 2) (2, 2, 5) PASS
+Zero-addition construction 120 mirrors and doubled words PASS
+Direct tests 32 lifts. (2,2,L), L=3..12, v=1: [1, 0, 1, 2, 2, 2, 2, 2, 2, 2]
+Unequal test (2,2,L) 3 (1, 4, 4)
+Unequal test (2,2,L) 4 (0, 4, 4)
+Unequal test (2,2,L) 5 (1, 4, 4)
+Unequal test (2,2,L) 6 (2, 4, 4)
+Signed optima 7560 distinct block types 252 PASS
+Endpoint tests PASS 9750 zero 688 full 4680
+Bounds on Claude grid PASS {'total': 2208, 'one_below': 537, 'one_to_zero': 66, 'above': 525, 'at': 9}
+Lifts 3 45 words. First three with direct exclusions PASS
+Lifts 2 47 words. First three with direct exclusions PASS
